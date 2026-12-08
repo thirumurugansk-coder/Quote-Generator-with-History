@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover inspiring random quotes and keep your personal quote history.">
+    <title>Quote Corner | A little inspiration</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <main class="page-shell">
+        <header class="topbar">
+            <a class="brand" href="/" aria-label="Quote Corner home">
+                <span class="brand-mark">“</span>
+                <span>quote corner</span>
+            </a>
+            <span class="top-note">A LITTLE INSPIRATION, EVERY DAY</span>
+        </header>
+
+        <section class="intro">
+            <p class="eyebrow">PAUSE · READ · REFLECT</p>
+            <h1>Words to make<br><span>your day brighter.</span></h1>
+            <p class="intro-copy">A fresh thought, a new perspective. Discover a quote worth remembering.</p>
+        </section>
+
+        <section class="quote-panel" aria-label="Random quote">
+            <div class="quote-symbol">“</div>
+            <p id="quote-text" class="quote-text">Your next favourite quote is just one click away.</p>
+            <p id="quote-author" class="quote-author">— Quote Corner</p>
+            <button id="new-quote-button" class="new-quote-button" type="button">
+                <span aria-hidden="true">✦</span> Inspire me
+            </button>
+            <p id="status-message" class="status-message" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="history-section">
+            <div class="history-heading">
+                <div>
+                    <p class="eyebrow">YOUR COLLECTION</p>
+                    <h2>Quote history</h2>
+                    <p class="history-subtitle">Your 10 most recently saved quotes, kept for your next visit.</p>
+                </div>
+                <span class="history-count"><span id="history-count">{{ quotes|length }}</span> / 10</span>
+            </div>
+
+            <div id="history-list" class="history-list">
+                {% if quotes %}
+                    {% for quote in quotes %}
+                    <article class="history-card">
+                        <span class="history-quote-mark">“</span>
+                        <div class="history-content">
+                            <p class="history-text">{{ quote.text }}</p>
+                            <p class="history-author">— {{ quote.author }}</p>
+                            <time class="history-date">{{ quote.fetched_at }}</time>
+                        </div>
+                    </article>
+                    {% endfor %}
+                {% else %}
+                    <div class="empty-state" id="empty-state">
+                        <span class="empty-icon">✧</span>
+                        <p>Your quote collection is waiting.</p>
+                        <span>Click “Inspire me” to save your first quote.</span>
+                    </div>
+                {% endif %}
+            </div>
+        </section>
+
+        <footer>Keep the words that move you. <span>✦</span></footer>
+    </main>
+    <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</body>
+</html>
